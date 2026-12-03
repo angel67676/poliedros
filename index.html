@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elementos geométricos y medidas de poliedros</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #eef3f8;
+            color: #172638;
+        }
+
+        header {
+            background: #183653;
+            color: white;
+            text-align: center;
+            padding: 28px 16px;
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+        }
+
+        header p {
+            margin: 0;
+            color: #dce8f2;
+        }
+
+        main {
+            width: 92%;
+            max-width: 1100px;
+            margin: 28px auto;
+        }
+
+        .botones {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+            gap: 12px;
+        }
+
+        button {
+            border: 2px solid #315b7d;
+            border-radius: 9px;
+            padding: 15px 12px;
+            background: white;
+            color: #183653;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #dceaf5;
+        }
+
+        button.activo {
+            background: #183653;
+            color: white;
+        }
+
+        #informacion {
+            display: none;
+            margin-top: 24px;
+            padding: 24px;
+            background: white;
+            border-left: 6px solid #3479a8;
+            border-radius: 10px;
+        }
+
+        #informacion h2 {
+            margin-top: 0;
+            color: #183653;
+        }
+
+        .datos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+        }
+
+        .dato {
+            padding: 13px;
+            background: #f1f6fa;
+            border-radius: 7px;
+        }
+
+        .dato strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #285b7e;
+        }
+
+        .nota {
+            margin-top: 18px;
+            font-size: 14px;
+            color: #4b5c6b;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #526577;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Elementos geométricos y medidas de poliedros</h1>
+        <p>Selecciona uno de los 10 cuerpos geométricos para consultar su información.</p>
+    </header>
+
+    <main>
+
+        <section class="botones">
+
+            <button data-id="cubo" onclick="mostrar('cubo', this)">1. Cubo</button>
+
+            <button data-id="prisma-rectangular" onclick="mostrar('prisma-rectangular', this)">2. Prisma rectangular</button>
+
+            <button data-id="piramide-cuadrangular" onclick="mostrar('piramide-cuadrangular', this)">3. Pirámide cuadrangular</button>
+
+            <button data-id="tetraedro" onclick="mostrar('tetraedro', this)">4. Tetraedro regular</button>
+
+            <button data-id="dodecaedro" onclick="mostrar('dodecaedro', this)">5. Dodecaedro regular</button>
+
+            <button data-id="octaedro" onclick="mostrar('octaedro', this)">6. Octaedro regular</button>
+
+            <button data-id="icosaedro" onclick="mostrar('icosaedro', this)">7. Icosaedro regular</button>
+
+            <button data-id="prisma-triangular" onclick="mostrar('prisma-triangular', this)">8. Prisma triangular</button>
+
+            <button data-id="prisma-pentagonal" onclick="mostrar('prisma-pentagonal', this)">9. Prisma pentagonal</button>
+
+            <button data-id="piramide-triangular" onclick="mostrar('piramide-triangular', this)">10. Pirámide triangular</button>
+        </section>
+
+        <section id="informacion">
+
+            <h2 id="nombre"></h2>
+
+            <div class="datos" id="datos"></div>
+
+        </section>
+
+        <p class="nota">
+            <strong>Nota:</strong> Los valores aproximados están redondeados.
+            Las diagonales se refieren a las diagonales internas principales del poliedro.
+        </p>
+         <p class="nota">
+            <strong>Integrantes:</strong> <br>Miguel Ángel Genis De Luna<br>
+            <br>Galileo Herrera Marín<br>
+            <br>Diego Barrueta Valdivia<br>
+            <br>Cristopher Guadalupe Flores<br>
+        </p>
+
+    </main>
+
+    <script>
+
+        const poliedros = {
+
+            "cubo": {
+                nombre: "Cubo",
+                medidas: "Arista a = 6 cm",
+                caras: "6 cuadrados (6 cm)",
+                aristas: "12 (de 6 cm)",
+                vertices: "8",
+                angulos: "12 (90°)",
+                diagonales: "4 (≈ 10.39 cm)"
+            },
+
+            "prisma-rectangular": {
+                nombre: "Prisma rectangular",
+                medidas: "Base 5 × 6 cm; altura 9 cm",
+                caras: "6 rectángulos",
+                aristas: "12",
+                vertices: "8",
+                angulos: "12 (90°)",
+                diagonales: "4 (≈ 11.92 cm)"
+            },
+
+            "piramide-cuadrangular": {
+                nombre: "Pirámide cuadrangular",
+                medidas: "Base 6 cm; arista lateral 8 cm",
+                caras: "5 (1 cuadrada y 4 triangulares)",
+                aristas: "8",
+                vertices: "5",
+                angulos: "8 (4 de ≈ 67.98° y 4 de ≈ 101.54°)",
+                diagonales: "0"
+            },
+
+            "tetraedro": {
+                nombre: "Tetraedro regular",
+                medidas: "Arista a = 7 cm",
+                caras: "4 triángulos equiláteros (7 cm)",
+                aristas: "6 (de 7 cm)",
+                vertices: "4",
+                angulos: "6 (≈ 70.53°)",
+                diagonales: "0"
+            },
+
+            "dodecaedro": {
+                nombre: "Dodecaedro regular",
+                medidas: "Arista a = 5 cm",
+                caras: "12 pentágonos regulares (5 cm)",
+                aristas: "30 (de 5 cm)",
+                vertices: "20",
+                angulos: "30 (≈ 116.57°)",
+                diagonales: "100"
+            },
+
+            "octaedro": {
+                nombre: "Octaedro regular",
+                medidas: "Arista a = 6 cm",
+                caras: "8 triángulos equiláteros (6 cm)",
+                aristas: "12 (de 6 cm)",
+                vertices: "6",
+                angulos: "12 (≈ 109.47°)",
+                diagonales: "3 (≈ 8.49 cm)"
+            },
+
+            "icosaedro": {
+                nombre: "Icosaedro regular",
+                medidas: "Arista a = 5 cm",
+                caras: "20 triángulos equiláteros (5 cm)",
+                aristas: "30 (de 5 cm)",
+                vertices: "12",
+                angulos: "30 (≈ 138.19°)",
+                diagonales: "36"
+            },
+
+            "prisma-triangular": {
+                nombre: "Prisma triangular",
+                medidas: "Base 6 cm; altura 8 cm",
+                caras: "5 (2 triangulares y 3 rectangulares)",
+                aristas: "9 (6 de 6 cm y 3 de 8 cm)",
+                vertices: "6",
+                angulos: "9 (6 de 90° y 3 de 60°)",
+                diagonales: "0"
+            },
+
+            "prisma-pentagonal": {
+                nombre: "Prisma pentagonal",
+                medidas: "Base 5 cm; altura 8 cm",
+                caras: "7 (2 pentagonales y 5 rectangulares)",
+                aristas: "15 (10 de 5 cm y 5 de 8 cm)",
+                vertices: "10",
+                angulos: "15 (10 de 90° y 5 de 108°)",
+                diagonales: "10 (≈ 11.36 cm)"
+            },
+
+            "piramide-triangular": {
+                nombre: "Pirámide triangular",
+                medidas: "Base 6 cm; altura de cara 8 cm",
+                caras: "4 (1 triángulo equilátero y 3 triángulos isósceles)",
+                aristas: "6",
+                vertices: "4",
+                angulos: "6 (3 de ≈ 77.70° y 3 de ≈ 63.61°)",
+                diagonales: "0"
+            }
+
+        };
+
+        function mostrar(id, boton, actualizarURL = true) {
+
+            let p = poliedros[id];
+            if (actualizarURL) {
+                    window.location.hash = id;
+                }
+
+            document.getElementById("nombre").textContent = p.nombre;
+
+            let contenido = `
+                <div class="dato">
+                    <strong>Medidas de plantilla</strong>
+                    ${p.medidas}
+                </div>
+
+                <div class="dato">
+                    <strong>1. Caras (C)</strong>
+                    ${p.caras}
+                </div>
+
+                <div class="dato">
+                    <strong>2. Aristas (A)</strong>
+                    ${p.aristas}
+                </div>
+
+                <div class="dato">
+                    <strong>3. Vértices (V)</strong>
+                    ${p.vertices}
+                </div>
+
+                <div class="dato">
+                    <strong>4. Ángulos diedros</strong>
+                    ${p.angulos}
+                </div>
+
+                <div class="dato">
+                    <strong>5. Diagonales</strong>
+                    ${p.diagonales}
+                </div>
+            `;
+
+            document.getElementById("datos").innerHTML = contenido;
+
+            document.getElementById("informacion").style.display = "block";
+
+            let botones = document.querySelectorAll(".botones button");
+
+            botones.forEach(b => b.classList.remove("activo"));
+
+            boton.classList.add("activo");
+
+            document.getElementById("informacion").scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        }
+        function abrirDesdeURL() {
+
+            let id = window.location.hash.substring(1);
+
+            if (!poliedros[id]) {
+                return;
+            }
+
+            let boton = document.querySelector(
+                `.botones button[data-id="${id}"]`
+            );
+
+            if (boton) {
+                mostrar(id, boton, false);
+            }
+
+            }
+
+            window.addEventListener("load", abrirDesdeURL);
+
+            window.addEventListener("hashchange", abrirDesdeURL);
+
+    </script>
+
+</body>
+</html>
